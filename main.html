@@ -1,439 +1,313 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" data-title-uk="Цифрова грамотність — онлайн-спілкування та безпека" data-title-en="Digital Literacy — online communication &amp; safety">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Цифрова грамотність</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Цифрова грамотність — онлайн-спілкування та безпека</title>
+  <meta name="description" content="Освітній сайт для учнів: мережевий етикет, конфлікти онлайн, безпечне спілкування та цифрова репутація. Тест, поради й інтерактивні вправи.">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:title" content="Цифрова грамотність — онлайн-спілкування та безпека">
+  <meta property="og:description" content="Освітній сайт для учнів: мережевий етикет, конфлікти онлайн, безпечне спілкування та цифрова репутація. Тест, поради й інтерактивні вправи.">
+  <meta property="og:image" content="photos/web/light-banner.webp">
+  <link rel="icon" href="photos/web/logo.webp" type="image/webp">
+  <script>
+    (function (d) {
+      var t, l;
+      try { t = localStorage.getItem("theme"); l = localStorage.getItem("lang"); } catch (err) {}
+      d.dataset.theme = t || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      if (l === "en" || l === "uk") d.lang = l;
+      d.classList.add("js");
+    })(document.documentElement);
+  </script>
   <link rel="stylesheet" href="coch.css">
 </head>
+<body>
+  <a class="skip-link" href="#main"><span data-l="uk">Перейти до змісту</span><span data-l="en">Skip to content</span></a>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-<body id="top">
-
-  <!-- Шапка сайта -->
   <header class="header">
-    <div class="header-container">
-
-      <a href="main.html#top" class="logo">
-
-        <img src="photos/light-logo.png" data-light="photos/light-logo.png" data-dark="photos/logo.png"
-             alt="Логотип"
-             class="logo-icon">
-
-        <div class="logo-text">
-          <span class="logo-title" data-i18n="logoTitle">
-            Цифрова грамотність
-          </span>
-
-          <span class="logo-subtitle" data-i18n="logoSubtitle">
-            Освітній сайт для учнів
-          </span>
-        </div>
-
+    <div class="container header-inner">
+      <a href="main.html" class="logo">
+        <img class="logo-icon img-light" src="photos/web/light-logo.webp" alt="" width="44" height="44">
+        <img class="logo-icon img-dark" src="photos/web/logo.webp" alt="" width="44" height="44">
+        <span class="logo-text">
+          <span class="logo-title"><span data-l="uk">Цифрова грамотність</span><span data-l="en">Digital Literacy</span></span>
+          <span class="logo-subtitle"><span data-l="uk">Освітній сайт для учнів</span><span data-l="en">Educational site for students</span></span>
+        </span>
       </a>
 
+      <nav class="nav" id="site-nav" aria-label="Головна навігація">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="main.html#topics"><span data-l="uk">Теми</span><span data-l="en">Topics</span></a></li>
+          <li><a class="nav-link" href="main.html#rules"><span data-l="uk">Правила</span><span data-l="en">Rules</span></a></li>
+          <li><a class="nav-link" href="main.html#quiz"><span data-l="uk">Тест</span><span data-l="en">Quiz</span></a></li>
+          <li><a class="nav-link" href="main.html#help"><span data-l="uk">Допомога</span><span data-l="en">Help</span></a></li>
+        </ul>
+      </nav>
+
       <div class="header-actions">
-
-        <button id="lang-toggle" class="theme-btn">
-          🌐 EN
-        </button>
-
-        <button id="theme-toggle" class="theme-btn">
-          🌙 Темна
-        </button>
-
+        <button id="lang-toggle" class="icon-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5S9.4 5.3 12 2.5z"/></svg><span class="lang-label">EN</span></button>
+        <button id="theme-toggle" class="icon-btn" type="button"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
-
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
 
-    <!-- Главная секция с баннером -->
-    <section class="hero hero-banner">
-
-      <div class="hero-container">
-
-        <div class="hero-content">
-
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-content reveal">
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-l="uk">Освітній сайт для учнів</span><span data-l="en">Educational site for students</span></span>
           <h1 class="hero-title">
-
-            <span data-i18n="heroTitle1">
-              Онлайн-спілкування
-            </span>
-
-            <br>
-
-            <span class="highlight" data-i18n="heroTitle2">
-              та цифрова безпека
-            </span>
-
+            <span data-l="uk">Онлайн-спілкування</span><span data-l="en">Online communication</span><br>
+            <span class="highlight"><span data-l="uk">та цифрова безпека</span><span data-l="en">&amp; digital safety</span></span>
           </h1>
-
-          <p class="hero-description" data-i18n="heroDesc">
-            Культура спілкування, вирішення конфліктів,
-            цифрова репутація та безпечна поведінка в мережі.
-          </p>
-
-          <a href="#topics"
-             class="btn btn-primary"
-             data-i18n="heroBtn">
-            Розпочати навчання →
-          </a>
-
+          <p class="hero-lead"><span data-l="uk">Культура спілкування, вирішення конфліктів, цифрова репутація та безпечна поведінка в мережі — коротко, зрозуміло й з практикою.</span><span data-l="en">Communication culture, conflict resolution, digital reputation and safe behaviour online — short, clear and hands-on.</span></p>
+          <div class="hero-actions">
+            <a href="#topics" class="btn btn-primary"><span data-l="uk">Розпочати навчання</span><span data-l="en">Start learning</span> <span class="btn-arrow" aria-hidden="true">→</span></a>
+            <a href="#quiz" class="btn btn-ghost"><span data-l="uk">Пройти тест</span><span data-l="en">Take the quiz</span></a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong>4</strong><span><span data-l="uk">теми</span><span data-l="en">topics</span></span></li>
+            <li><strong>20</strong><span><span data-l="uk">питань для практики</span><span data-l="en">practice questions</span></span></li>
+            <li><strong>2</strong><span><span data-l="uk">мови</span><span data-l="en">languages</span></span></li>
+          </ul>
         </div>
-
       </div>
-
     </section>
 
-    <!-- Основные темы -->
-    <section class="topics-section" id="topics">
-
-      <div class="section-badge" data-i18n="topicsBadge">
-        ОСНОВНІ ТЕМИ
+    <section class="section" id="topics" aria-labelledby="topics-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="badge"><span data-l="uk">Основні теми</span><span data-l="en">Main topics</span></span>
+          <h2 class="section-title" id="topics-title"><span data-l="uk">Дізнайся, як спілкуватися онлайн культурно, безпечно та з користю</span><span data-l="en">Learn to communicate online politely, safely and effectively</span></h2>
+          <p class="section-lead"><span data-l="uk">Чотири короткі розділи з порадами, прикладами та міні-тестом наприкінці кожного.</span><span data-l="en">Four short sections with tips, examples and a mini-quiz at the end of each.</span></p>
+        </div>
+        <div class="topics-grid">
+          <article class="topic-card topic-etiquette reveal" style="--delay:0.00s">
+            <div class="topic-media">
+              <img class="img-light" src="photos/web/et2.webp" alt="" width="900" height="600" decoding="async" loading="lazy"><img class="img-dark" src="photos/web/et-dark.webp" alt="" width="900" height="600" decoding="async" loading="lazy">
+              <span class="topic-num">01</span>
+            </div>
+            <div class="topic-body">
+              <h3><span data-l="uk">Мережевий етикет</span><span data-l="en">Netiquette</span></h3>
+              <p><span data-l="uk">Правила ввічливого, доброзичливого та поважного спілкування в інтернеті.</span><span data-l="en">Rules for polite, friendly and respectful communication on the internet.</span></p>
+              <div class="topic-meta">
+                <a class="topic-link" href="etiquette.html"><span data-l="uk">Детальніше</span><span data-l="en">Learn more</span> <span aria-hidden="true">→</span></a>
+                <span class="topic-time"><span data-l="uk">≈ 4 хв · 3 питання</span><span data-l="en">≈ 4 min · 3 questions</span></span>
+              </div>
+            </div>
+          </article>
+          <article class="topic-card topic-conflicts reveal" style="--delay:0.08s">
+            <div class="topic-media">
+              <img class="img-light" src="photos/web/conf2.webp" alt="" width="900" height="600" decoding="async" loading="lazy"><img class="img-dark" src="photos/web/conf-dark.webp" alt="" width="900" height="600" decoding="async" loading="lazy">
+              <span class="topic-num">02</span>
+            </div>
+            <div class="topic-body">
+              <h3><span data-l="uk">Конфлікти онлайн</span><span data-l="en">Online Conflicts</span></h3>
+              <p><span data-l="uk">Як розпізнавати, запобігати та конструктивно вирішувати конфлікти в мережі.</span><span data-l="en">How to recognise, prevent and constructively resolve conflicts online.</span></p>
+              <div class="topic-meta">
+                <a class="topic-link" href="conflicts.html"><span data-l="uk">Детальніше</span><span data-l="en">Learn more</span> <span aria-hidden="true">→</span></a>
+                <span class="topic-time"><span data-l="uk">≈ 4 хв · 3 питання</span><span data-l="en">≈ 4 min · 3 questions</span></span>
+              </div>
+            </div>
+          </article>
+          <article class="topic-card topic-safety reveal" style="--delay:0.16s">
+            <div class="topic-media">
+              <img class="img-light" src="photos/web/sc2.webp" alt="" width="900" height="600" decoding="async" loading="lazy"><img class="img-dark" src="photos/web/sc-dark.webp" alt="" width="900" height="600" decoding="async" loading="lazy">
+              <span class="topic-num">03</span>
+            </div>
+            <div class="topic-body">
+              <h3><span data-l="uk">Безпечне спілкування</span><span data-l="en">Safe Communication</span></h3>
+              <p><span data-l="uk">Як захищати свої дані, уникати ризиків і спілкуватися онлайн безпечно.</span><span data-l="en">How to protect your data, avoid risks and communicate safely online.</span></p>
+              <div class="topic-meta">
+                <a class="topic-link" href="safety.html"><span data-l="uk">Детальніше</span><span data-l="en">Learn more</span> <span aria-hidden="true">→</span></a>
+                <span class="topic-time"><span data-l="uk">≈ 4 хв · 3 питання</span><span data-l="en">≈ 4 min · 3 questions</span></span>
+              </div>
+            </div>
+          </article>
+          <article class="topic-card topic-reputation reveal" style="--delay:0.24s">
+            <div class="topic-media">
+              <img class="img-light" src="photos/web/rep1.webp" alt="" width="900" height="600" decoding="async" loading="lazy"><img class="img-dark" src="photos/web/rep-dark.webp" alt="" width="900" height="600" decoding="async" loading="lazy">
+              <span class="topic-num">04</span>
+            </div>
+            <div class="topic-body">
+              <h3><span data-l="uk">Цифрова репутація</span><span data-l="en">Digital Reputation</span></h3>
+              <p><span data-l="uk">Як твої дії та дописи в інтернеті формують імідж і впливають на можливості в майбутньому.</span><span data-l="en">How your online actions and posts shape your image and affect future opportunities.</span></p>
+              <div class="topic-meta">
+                <a class="topic-link" href="reputation.html"><span data-l="uk">Детальніше</span><span data-l="en">Learn more</span> <span aria-hidden="true">→</span></a>
+                <span class="topic-time"><span data-l="uk">≈ 4 хв · 3 питання</span><span data-l="en">≈ 4 min · 3 questions</span></span>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <h2 class="section-title">
-
-        <span data-i18n="topicsTitle1">
-          Дізнайся, як спілкуватися онлайн
-        </span>
-
-        <br>
-
-        <span data-i18n="topicsTitle2">
-          культурно, безпечно та з користю
-        </span>
-
-      </h2>
-
-      <div class="cards-grid">
-
-        <!-- Карточка 1 -->
-        <div class="card card-1">
-
-          <div class="card-media-placeholder">
-
-            <img src="photos/et2.png" data-light="photos/et2.png" data-dark="photos/et-dark.png"
-                 alt="Мережевий етикет">
-
-          </div>
-
-          <div class="card-content">
-
-            <h3 data-i18n="card1Title">
-              Мережевий етикет
-            </h3>
-
-            <p data-i18n="card1Desc">
-              Правила ввічливого, доброзичливого та
-              поважного спілкування в інтернеті.
-            </p>
-
-            <a href="#"
-               class="card-link"
-               data-i18n="cardLink">
-              Детальніше →
-            </a>
-
-          </div>
-
+    <section class="section section-alt" id="rules" aria-labelledby="rules-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="badge"><span data-l="uk">Шпаргалка</span><span data-l="en">Cheat sheet</span></span>
+          <h2 class="section-title" id="rules-title"><span data-l="uk">6 золотих правил цифрового світу</span><span data-l="en">6 golden rules of the digital world</span></h2>
+          <p class="section-lead"><span data-l="uk">Запам’ятай їх — і більшість проблем у мережі обійдуть тебе стороною.</span><span data-l="en">Remember these and most online trouble will pass you by.</span></p>
         </div>
-
-        <!-- Карточка 2 -->
-        <div class="card card-2">
-
-          <div class="card-media-placeholder">
-
-            <img src="photos/conf2.png" data-light="photos/conf2.png" data-dark="photos/conf-dark.png"
-                 alt="Конфлікти онлайн">
-
-          </div>
-
-          <div class="card-content">
-
-            <h3 data-i18n="card2Title">
-              Конфлікти онлайн
-            </h3>
-
-            <p data-i18n="card2Desc">
-              Як розпізнавати, запобігати та конструктивно
-              вирішувати конфлікти в мережі.
-            </p>
-
-            <a href="conflict.html"
-               class="card-link"
-               data-i18n="cardLink">
-              Детальніше →
-            </a>
-
-          </div>
-
+        <div class="rules-grid">
+          <article class="rule reveal" style="--delay:0.00s">
+            <div class="rule-icon" aria-hidden="true">🤝</div>
+            <h3><span data-l="uk">Поважай співрозмовника</span><span data-l="en">Respect others</span></h3>
+            <p><span data-l="uk">За екраном завжди жива людина з почуттями. Пиши так, як сказав би в обличчя.</span><span data-l="en">There’s always a real person with feelings behind the screen. Write as you would speak face to face.</span></p>
+          </article>
+          <article class="rule reveal" style="--delay:0.08s">
+            <div class="rule-icon" aria-hidden="true">⏸️</div>
+            <h3><span data-l="uk">Пауза перед відповіддю</span><span data-l="en">Pause before replying</span></h3>
+            <p><span data-l="uk">10 секунд на роздуми рятують від сварки, про яку потім шкодуватимеш.</span><span data-l="en">Ten seconds of thought can save you from an argument you’d regret.</span></p>
+          </article>
+          <article class="rule reveal" style="--delay:0.16s">
+            <div class="rule-icon" aria-hidden="true">🔐</div>
+            <h3><span data-l="uk">Паролі — лише твої</span><span data-l="en">Passwords are yours alone</span></h3>
+            <p><span data-l="uk">Довгі паролі-фрази, різні для кожного сервісу, і двофакторна автентифікація.</span><span data-l="en">Long passphrases, different for every service, plus two-factor authentication.</span></p>
+          </article>
+          <article class="rule reveal" style="--delay:0.00s">
+            <div class="rule-icon" aria-hidden="true">🧐</div>
+            <h3><span data-l="uk">Перевіряй факти</span><span data-l="en">Check the facts</span></h3>
+            <p><span data-l="uk">До репосту, а не після. Шокуючі новини без джерела — привід засумніватися.</span><span data-l="en">Before you repost, not after. Shocking news without a source is a red flag.</span></p>
+          </article>
+          <article class="rule reveal" style="--delay:0.08s">
+            <div class="rule-icon" aria-hidden="true">📸</div>
+            <h3><span data-l="uk">Питай дозволу</span><span data-l="en">Ask permission</span></h3>
+            <p><span data-l="uk">Перш ніж ділитися чужими фото, скриншотами чи повідомленнями.</span><span data-l="en">Before sharing other people’s photos, screenshots or messages.</span></p>
+          </article>
+          <article class="rule reveal" style="--delay:0.16s">
+            <div class="rule-icon" aria-hidden="true">🗣️</div>
+            <h3><span data-l="uk">Розкажи дорослому</span><span data-l="en">Tell a trusted adult</span></h3>
+            <p><span data-l="uk">Якщо щось лякає, тисне чи здається дивним — ти не мусиш справлятися сам.</span><span data-l="en">If something scares you, pressures you or feels off — you don’t have to handle it alone.</span></p>
+          </article>
         </div>
-
-        <!-- Карточка 3 -->
-        <div class="card card-3">
-
-          <div class="card-media-placeholder">
-
-            <img src="photos/sc2.png" data-light="photos/sc2.png" data-dark="photos/sc-dark.png"
-                 alt="Безпечне спілкування">
-
-          </div>
-
-          <div class="card-content">
-
-            <h3 data-i18n="card3Title">
-              Безпечне спілкування
-            </h3>
-
-            <p data-i18n="card3Desc">
-              Як захищати свої дані, уникати ризиків
-              і спілкуватися онлайн безпечно.
-            </p>
-
-            <a href="#"
-               class="card-link"
-               data-i18n="cardLink">
-              Детальніше →
-            </a>
-
-          </div>
-
-        </div>
-
-        <!-- Карточка 4 -->
-        <div class="card card-4">
-
-          <div class="card-media-placeholder">
-
-            <img src="photos/rep1.png" data-light="photos/rep1.png" data-dark="photos/rep-dark.png"
-                 alt="Цифрова репутація">
-
-          </div>
-
-          <div class="card-content">
-
-            <h3 data-i18n="card4Title">
-              Цифрова репутація
-            </h3>
-
-            <p data-i18n="card4Desc">
-              Як твої дії та дописи в інтернеті формують
-              імідж і впливають на можливості в майбутньому.
-            </p>
-
-            <a href="#"
-               class="card-link"
-               data-i18n="cardLink">
-              Детальніше →
-            </a>
-
-          </div>
-
-        </div>
-
       </div>
+    </section>
 
+    <section class="section" id="quiz" aria-labelledby="main-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="badge"><span data-l="uk">Перевір себе</span><span data-l="en">Test yourself</span></span>
+          <h2 class="section-title" id="main-title"><span data-l="uk">Скільки ти знаєш про безпеку в мережі?</span><span data-l="en">How much do you know about staying safe online?</span></h2>
+          <p class="section-lead"><span data-l="uk">8 життєвих ситуацій. Обирай відповідь — і одразу дізнаєшся, чому вона правильна.</span><span data-l="en">8 real-life situations. Pick an answer and instantly find out why it’s right.</span></p>
+        </div>
+        <div class="tool-card reveal" data-quiz="main">
+          <noscript><span data-l="uk">Увімкни JavaScript, щоб пройти тест.</span><span data-l="en">Enable JavaScript to take the quiz.</span></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="think" aria-labelledby="think-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="badge"><span data-l="uk">Інструмент</span><span data-l="en">Tool</span></span>
+          <h2 class="section-title" id="think-title"><span data-l="uk">Подумай, перш ніж публікувати</span><span data-l="en">THINK before you post</span></h2>
+          <p class="section-lead"><span data-l="uk">Збираєшся щось опублікувати чи написати коментар? Пройдися по п’яти питаннях методу THINK.</span><span data-l="en">About to post or comment? Run through the five questions of the THINK method.</span></p>
+        </div>
+        <form class="tool-card reveal" data-think onsubmit="return false">
+          <fieldset style="border:0">
+            <legend class="visually-hidden">THINK</legend>
+            <ul class="think-list">
+            <li class="think-item">
+              <input type="checkbox" id="think-T">
+              <label for="think-T">
+                <span class="think-letter" aria-hidden="true">T</span>
+                <span class="think-text"><strong><span data-l="uk">Правдиво?</span><span data-l="en">True?</span></strong><span><span data-l="uk">Це правда і я це перевірив?</span><span data-l="en">Is it true, and have I checked it?</span></span></span>
+              </label>
+            </li>
+            <li class="think-item">
+              <input type="checkbox" id="think-H">
+              <label for="think-H">
+                <span class="think-letter" aria-hidden="true">H</span>
+                <span class="think-text"><strong><span data-l="uk">Корисно?</span><span data-l="en">Helpful?</span></strong><span><span data-l="uk">Комусь від цього стане краще чи зрозуміліше?</span><span data-l="en">Will it help or inform someone?</span></span></span>
+              </label>
+            </li>
+            <li class="think-item">
+              <input type="checkbox" id="think-I">
+              <label for="think-I">
+                <span class="think-letter" aria-hidden="true">I</span>
+                <span class="think-text"><strong><span data-l="uk">Надихає?</span><span data-l="en">Inspiring?</span></strong><span><span data-l="uk">Це мотивує чи підтримує інших?</span><span data-l="en">Does it motivate or support others?</span></span></span>
+              </label>
+            </li>
+            <li class="think-item">
+              <input type="checkbox" id="think-N">
+              <label for="think-N">
+                <span class="think-letter" aria-hidden="true">N</span>
+                <span class="think-text"><strong><span data-l="uk">Потрібно?</span><span data-l="en">Necessary?</span></strong><span><span data-l="uk">Чи справді це варто публікувати?</span><span data-l="en">Does this really need to be posted?</span></span></span>
+              </label>
+            </li>
+            <li class="think-item">
+              <input type="checkbox" id="think-K">
+              <label for="think-K">
+                <span class="think-letter" aria-hidden="true">K</span>
+                <span class="think-text"><strong><span data-l="uk">Доброзичливо?</span><span data-l="en">Kind?</span></strong><span><span data-l="uk">Я не ображаю й не принижую нікого?</span><span data-l="en">Am I not hurting or humiliating anyone?</span></span></span>
+              </label>
+            </li>
+            </ul>
+          </fieldset>
+          <p class="think-verdict" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="help" aria-labelledby="help-title">
+      <div class="container">
+        <div class="help-band reveal">
+          <div>
+            <h2 id="help-title"><span data-l="uk">Потрібна допомога? Ти не сам.</span><span data-l="en">Need help? You’re not alone.</span></h2>
+            <p><span data-l="uk">Якщо тебе цькують, погрожують, шантажують або просять надіслати особисті фото — збережи докази, заблокуй кривдника й звернися до дорослого, якому довіряєш, або за цими контактами.</span><span data-l="en">If you’re being bullied, threatened, blackmailed or asked for private photos — save the evidence, block the person and talk to a trusted adult or use these contacts.</span></p>
+          </div>
+          <ul class="help-contacts">
+            <li><a href="tel:116111"><span class="help-emoji" aria-hidden="true">📞</span><span><strong>116 111</strong><span><span data-l="uk">Національна дитяча «гаряча» лінія — безкоштовно</span><span data-l="en">National children’s hotline — free</span></span></span></a></li>
+            <li><a href="tel:102"><span class="help-emoji" aria-hidden="true">🚓</span><span><strong>102</strong><span><span data-l="uk">Поліція — якщо є загроза життю чи здоров’ю</span><span data-l="en">Police — if there’s a threat to life or health</span></span></span></a></li>
+            <li><a href="https://cyberpolice.gov.ua/" target="_blank" rel="noopener"><span class="help-emoji" aria-hidden="true">🛡️</span><span><strong>cyberpolice.gov.ua</strong><span><span data-l="uk">Кіберполіція — шахрайство та злочини в мережі</span><span data-l="en">Cyber police — fraud and online crime</span></span></span></a></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
   </main>
 
-  <!-- Подвал сайта -->
   <footer class="footer">
-
-    <div class="footer-container">
-
-      <p data-i18n="footerText">
-        © 2026 Цифрова грамотність. Освітній проект.
-      </p>
-
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="main.html" class="logo">
+            <img class="logo-icon img-light" src="photos/web/light-logo.webp" alt="" width="44" height="44" loading="lazy">
+            <img class="logo-icon img-dark" src="photos/web/logo.webp" alt="" width="44" height="44" loading="lazy">
+            <span class="logo-title"><span data-l="uk">Цифрова грамотність</span><span data-l="en">Digital Literacy</span></span>
+          </a>
+          <p><span data-l="uk">Освітній проєкт про культуру, безпеку та відповідальність у мережі для учнів і молоді.</span><span data-l="en">An educational project about culture, safety and responsibility online for students and young people.</span></p>
+        </div>
+        <div>
+          <h2><span data-l="uk">Теми</span><span data-l="en">Topics</span></h2>
+          <ul>
+            <li><a href="etiquette.html"><span data-l="uk">Мережевий етикет</span><span data-l="en">Netiquette</span></a></li>
+            <li><a href="conflicts.html"><span data-l="uk">Конфлікти онлайн</span><span data-l="en">Online Conflicts</span></a></li>
+            <li><a href="safety.html"><span data-l="uk">Безпечне спілкування</span><span data-l="en">Safe Communication</span></a></li>
+            <li><a href="reputation.html"><span data-l="uk">Цифрова репутація</span><span data-l="en">Digital Reputation</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2><span data-l="uk">Корисне</span><span data-l="en">Useful</span></h2>
+          <ul>
+            <li><a href="main.html#quiz"><span data-l="uk">Тест «Перевір себе»</span><span data-l="en">“Test yourself” quiz</span></a></li>
+            <li><a href="main.html#think"><span data-l="uk">Перевірка допису THINK</span><span data-l="en">THINK post check</span></a></li>
+            <li><a href="main.html#help"><span data-l="uk">Куди звернутися по допомогу</span><span data-l="en">Where to get help</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> <span data-l="uk">Цифрова грамотність. Освітній проєкт.</span><span data-l="en">Digital Literacy. Educational project.</span></p>
+        <p><span data-l="uk">Зроблено з турботою про безпечний інтернет 💙💛</span><span data-l="en">Made with care for a safer internet 💙💛</span></p>
+      </div>
     </div>
-
   </footer>
 
-  <!-- Переключение языка и темы -->
-  <script>
-
-    const translations = {
-
-      uk: {
-
-        pageTitle: "Цифрова грамотність",
-
-        logoTitle: "Цифрова грамотність",
-        logoSubtitle: "Освітній сайт для учнів",
-
-        heroTitle1: "Онлайн-спілкування",
-        heroTitle2: "та цифрова безпека",
-
-        heroDesc: "Культура спілкування, вирішення конфліктів, цифрова репутація та безпечна поведінка в мережі.",
-
-        heroBtn: "Розпочати навчання →",
-
-        topicsBadge: "ОСНОВНІ ТЕМИ",
-
-        topicsTitle1: "Дізнайся, як спілкуватися онлайн",
-        topicsTitle2: "культурно, безпечно та з користю",
-
-        card1Title: "Мережевий етикет",
-        card1Desc: "Правила ввічливого, доброзичливого та поважного спілкування в інтернеті.",
-
-        card2Title: "Конфлікти онлайн",
-        card2Desc: "Як розпізнавати, запобігати та конструктивно вирішувати конфлікти в мережі.",
-
-        card3Title: "Безпечне спілкування",
-        card3Desc: "Як захищати свої дані, уникати ризиків і спілкуватися онлайн безпечно.",
-
-        card4Title: "Цифрова репутація",
-        card4Desc: "Як твої дії та дописи в інтернеті формують імідж і впливають на можливості в майбутньому.",
-
-        cardLink: "Детальніше →",
-
-        footerText: "© 2026 Цифрова грамотність. Освітній проект.",
-
-        themeDark: "🌙 Темна",
-        themeLight: "☀️ Світла",
-
-        langBtn: "🌐 EN"
-
-      },
-
-      en: {
-
-        pageTitle: "Digital Literacy",
-
-        logoTitle: "Digital Literacy",
-        logoSubtitle: "Educational site for students",
-
-        heroTitle1: "Online Communication",
-        heroTitle2: "& Digital Safety",
-
-        heroDesc: "Communication culture, conflict resolution, digital reputation, and safe online behavior.",
-
-        heroBtn: "Start Learning →",
-
-        topicsBadge: "MAIN TOPICS",
-
-        topicsTitle1: "Learn how to communicate online",
-        topicsTitle2: "politely, safely, and effectively",
-
-        card1Title: "Netiquette",
-        card1Desc: "Rules for polite, friendly, and respectful communication on the internet.",
-
-        card2Title: "Online Conflicts",
-        card2Desc: "How to recognize, prevent, and constructively resolve conflicts online.",
-
-        card3Title: "Safe Communication",
-        card3Desc: "How to protect your data, avoid risks, and communicate safely online.",
-
-        card4Title: "Digital Reputation",
-        card4Desc: "How your online actions and posts shape your image and affect future opportunities.",
-
-        cardLink: "Learn more →",
-
-        footerText: "© 2026 Digital Literacy. Educational project.",
-
-        themeDark: "🌙 Dark",
-        themeLight: "☀️ Light",
-
-        langBtn: "🌐 UA"
-
-      }
-
-    };
-
-    const themeToggleBtn = document.getElementById("theme-toggle");
-    const langToggleBtn = document.getElementById("lang-toggle");
-    const themeImages = document.querySelectorAll("img[data-light][data-dark]");
-
-    let currentLang = localStorage.getItem("lang") || "uk";
-    let isDark = localStorage.getItem("theme") === "dark";
-
-    if (!translations[currentLang]) {
-      currentLang = "uk";
-    }
-
-    // Обновление темы и всех изображений
-    function updateThemeUI() {
-      document.body.classList.toggle("dark-theme", isDark);
-      themeToggleBtn.textContent = isDark
-        ? translations[currentLang].themeLight
-        : translations[currentLang].themeDark;
-      themeImages.forEach(img => {
-        img.src = isDark ? img.dataset.dark : img.dataset.light;
-      });
-    }
-
-    // Обновление языка
-    function updateLanguageUI() {
-
-      document.documentElement.lang = currentLang;
-
-      document.title = translations[currentLang].pageTitle;
-
-      langToggleBtn.textContent =
-        translations[currentLang].langBtn;
-
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-
-        const key = el.getAttribute("data-i18n");
-
-        if (translations[currentLang][key]) {
-
-          el.textContent = translations[currentLang][key];
-
-        }
-
-      });
-
-      updateThemeUI();
-
-    }
-
-    // Переключение темы
-    themeToggleBtn.addEventListener("click", () => {
-
-      isDark = !isDark;
-
-      localStorage.setItem(
-        "theme",
-        isDark ? "dark" : "light"
-      );
-
-      updateThemeUI();
-
-    });
-
-    // Переключение языка
-    langToggleBtn.addEventListener("click", () => {
-
-      currentLang = currentLang === "uk" ? "en" : "uk";
-
-      localStorage.setItem("lang", currentLang);
-
-      updateLanguageUI();
-
-    });
-
-    // Прокрутка вверх при нажатии на логотип
-    document.querySelector(".logo").addEventListener("click", event => {
-
-      event.preventDefault();
-
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
-
-      history.replaceState(null, "", "#top");
-
-    });
-
-    // Запуск при загрузке страницы
-    updateLanguageUI();
-
-  </script>
-
+  <button class="to-top" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <script src="site.js" defer></script>
 </body>
 </html>
