@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boss Fight — SafeNet</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background: radial-gradient(circle at 50% 30%, #2a0d1a, #07070c 70%);
+      color: #fff;
+      font-family: "Segoe UI", system-ui, Arial, sans-serif;
+      overflow: hidden;
+      display: grid; place-items: center;
+      user-select: none;
+    }
+    .wrap { position: relative; }
+    canvas {
+      display: block;
+      border: 3px solid #f5b82e;
+      border-radius: 14px;
+      box-shadow: 0 0 40px rgba(245, 184, 46, .35);
+      cursor: crosshair;
+      background: #0b0b14;
+    }
+    .overlay {
+      position: fixed; inset: 0; z-index: 5; overflow-y: auto;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 14px; text-align: center; padding: 20px;
+      background: rgba(5, 5, 10, .82);
+    }
+    .overlay[hidden] { display: none; }
+    .overlay h1 {
+      font-size: clamp(2.2rem, 6vw, 4.5rem); line-height: 1;
+      letter-spacing: .04em;
+      color: #ffd45a;
+      text-shadow: 0 0 20px #f5b82e, 4px 4px 0 #8a1030;
+    }
+    .overlay .boss-pic {
+      width: 110px; height: 110px; object-fit: cover; object-position: 15% 45%;
+      border-radius: 50%; border: 4px solid #e5364f;
+      box-shadow: 0 0 30px #e5364f;
+    }
+    .overlay p { color: #ddd; max-width: 520px; }
+    .prize-card {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      padding: 14px 28px; border-radius: 16px;
+      background: linear-gradient(135deg, #2a1f1b, #141012);
+      border: 3px solid #d97757; box-shadow: 0 0 30px rgba(217,119,87,.6);
+      animation: prizeIn .6s cubic-bezier(.2,1.6,.4,1) both;
+    }
+    .prize-card b { font-size: 1.6rem; color: #fff; }
+    .prize-card b span, .prize-card b { letter-spacing: .02em; }
+    .prize-card b span { color: #d97757; }
+    .prize-card small { color: #ffd45a; font-weight: 800; font-size: 1rem; }
+    @keyframes prizeIn { from { transform: scale(0) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+    .keys { display: grid; grid-template-columns: auto auto; gap: 6px 18px; text-align: left; font-size: .95rem; color: #ccc; }
+    .keys b { color: #ffd45a; }
+    .btn {
+      font: inherit; font-weight: 800; font-size: 1.1rem;
+      padding: 12px 28px;
+      border: 3px solid #fff; border-radius: 12px;
+      background: #f5b82e; color: #111;
+      box-shadow: 5px 5px 0 #fff;
+      cursor: pointer; text-decoration: none;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translate(3px, 3px); box-shadow: 2px 2px 0 #fff; }
+    .btn.ghost { background: transparent; color: #fff; }
+    .row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <canvas id="game"></canvas>
+    <div class="overlay" id="overlay"></div>
+  </div>
+  <script src="boss.js"></script>
+</body>
+</html>

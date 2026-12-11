@@ -56,6 +56,10 @@
       thinkIdle: "Відміть усі пункти, які стосуються твого допису.",
       thinkSome: (n) => `Виконано ${n} з 5. Подумай ще раз, перш ніж публікувати.`,
       thinkOk: "Усі 5 пунктів — можна публікувати! 🎉",
+      checkDone: (n, t) => `Виконано: ${n} з ${t}`,
+      check0: "Почни з малого — познач перший пункт.",
+      check1: "Непогано, але є що покращити.",
+      check2: "Чудово! Ти добре захищений. 🛡️",
     },
     en: {
       themeToDark: "Switch to dark theme",
@@ -83,6 +87,10 @@
       thinkIdle: "Tick every point that applies to your post.",
       thinkSome: (n) => `${n} of 5 done. Think again before posting.`,
       thinkOk: "All 5 points — good to post! 🎉",
+      checkDone: (n, t) => `Done: ${n} of ${t}`,
+      check0: "Start small — tick the first item.",
+      check1: "Not bad, but there is room to improve.",
+      check2: "Great! You are well protected. 🛡️",
     },
   };
 
@@ -635,6 +643,31 @@
       verdict.textContent = n === 0 ? ui("thinkIdle") : n === boxes.length ? ui("thinkOk") : ui("thinkSome")(n);
     };
     form.addEventListener("change", update);
+    thinks.push(update);
+  });
+
+  /* ---------- Чек-лист безпеки (зберігається) ---------- */
+
+  document.querySelectorAll("[data-checklist]").forEach((form) => {
+    const boxes = Array.from(form.querySelectorAll('input[type="checkbox"]'));
+    const bar = form.querySelector(".check-progress div");
+    const verdict = form.querySelector(".think-verdict");
+    try {
+      const saved = JSON.parse(store.get("checklist") || "[]");
+      boxes.forEach((b, i) => { b.checked = !!saved[i]; });
+    } catch (e) { /* пошкоджені дані — ігноруємо */ }
+    const update = () => {
+      const n = boxes.filter((b) => b.checked).length;
+      const t = boxes.length;
+      if (bar) bar.style.width = (n / t) * 100 + "%";
+      const level = n === t ? "check2" : n >= t / 2 ? "check1" : "check0";
+      verdict.classList.toggle("ok", n === t);
+      verdict.textContent = ui("checkDone")(n, t) + " — " + ui(level);
+    };
+    form.addEventListener("change", () => {
+      update();
+      store.set("checklist", JSON.stringify(boxes.map((b) => b.checked)));
+    });
     thinks.push(update);
   });
 
